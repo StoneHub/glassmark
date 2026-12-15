@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct MDownApp: App {
+struct GlassmarkApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
@@ -75,7 +75,7 @@ struct ZoomCommands: Commands {
 struct DefaultOpenerCommands: Commands {
     var body: some Commands {
         CommandGroup(after: .appInfo) {
-            Button("Make M↓ the Default for Markdown & Text…") {
+            Button("Make Glassmark the Default for Markdown & Text…") {
                 Task { await DefaultOpener.makeDefault() }
             }
         }

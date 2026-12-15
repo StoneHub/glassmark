@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" height="128" alt="The M↓ app icon">
+  <img src="docs/icon.png" width="128" height="128" alt="The Glassmark app icon">
 </p>
 
-<h1 align="center">M↓</h1>
+<h1 align="center">Glassmark</h1>
 
 <p align="center">
   <strong>Markdown, rendered as you read and plain text as you edit.</strong><br>
@@ -12,8 +12,7 @@
 
 ![Ticking task boxes in Split mode: each click flips the box's [ ] in the source](docs/checkbox-demo.gif)
 
-The app is named for the mark on its icon. Spotlight can't take the arrow, so type **mdown** to
-find it. Open [`Samples/Tour.md`](Samples/Tour.md) in it for a tour of everything below.
+Open [`Samples/Tour.md`](Samples/Tour.md) in it for a tour of everything below.
 
 ## What it does
 
@@ -49,22 +48,22 @@ the pill. It's off by default, because text is harder to read over a busy wallpa
 Needs macOS 26 or later and Xcode 26 or later for the Swift 6 toolchain.
 
 ```bash
-git clone https://github.com/StoneHub/mdown.git
-cd mdown
+git clone https://github.com/StoneHub/glassmark.git
+cd glassmark
 Scripts/build.sh install
 ```
 
-That builds the Swift package in release mode, assembles `build/M↓.app` with its generated
-icon and an ad-hoc signature, copies it to `~/Applications/M↓.app`, and registers it with
-Launch Services, and adds a Finder comment so Spotlight finds it as **mdown**. There is no Xcode
+That builds the Swift package in release mode, assembles `build/Glassmark.app` with its
+icon and an ad-hoc signature, copies it to `~/Applications/Glassmark.app`, and registers it with
+Launch Services. There is no Xcode
 project; `swift build` is the whole toolchain.
 
 | Command | Does |
 |---|---|
-| `Scripts/build.sh` | Builds `build/M↓.app` |
+| `Scripts/build.sh` | Builds `build/Glassmark.app` |
 | `Scripts/build.sh install` | Builds, copies to `~/Applications` and registers it |
 | `Scripts/build.sh run file.md` | Builds and opens a file |
-| `Scripts/build.sh icon` | Regenerates the icon from `Scripts/make-icon.swift` |
+| `Scripts/build.sh icon` | Regenerates the icon from `Resources/AppIcon.png` |
 | `Scripts/build.sh quicklook` | Builds with the Quick Look extension |
 
 ### Quick Look extension (optional)
@@ -75,18 +74,18 @@ Scripts/build.sh quicklook && Scripts/build.sh install
 ```
 
 App extensions need an Xcode target, so `project.yml` is an XcodeGen spec for that one target.
-`quicklook` builds the app as usual, generates `MDown.xcodeproj` (gitignored), builds
-`MDownQuickLook.appex` with `xcodebuild` (ad-hoc signed, sandboxed), embeds it under
+`quicklook` builds the app as usual, generates `Glassmark.xcodeproj` (gitignored), builds
+`GlassmarkQuickLook.appex` with `xcodebuild` (ad-hoc signed, sandboxed), embeds it under
 `Contents/PlugIns` and re-signs the app. `install` then registers it with `pluginkit`, after
 which Finder's Space-bar preview and `qlmanage -p file.md` render Markdown the way the app
-does. A plain `Scripts/build.sh` keeps whatever extension is already in `build/M↓.app` and says
+does. A plain `Scripts/build.sh` keeps whatever extension is already in `build/Glassmark.app` and says
 so.
 
 ### Make it the default for .md and .txt
 
-**M↓ menu › Make M↓ the Default for Markdown & Text…**, or the same button in Settings.
+**Glassmark menu › Make Glassmark the Default for Markdown & Text…**, or the same button in Settings.
 It calls `NSWorkspace.setDefaultApplication` for `net.daringfireball.markdown` and
-`public.plain-text`. The manual route: Finder › Get Info on a file › Open With › M↓ ›
+`public.plain-text`. The manual route: Finder › Get Info on a file › Open With › Glassmark ›
 Change All…
 
 ## Shortcuts

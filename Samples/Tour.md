@@ -1,4 +1,4 @@
-# M↓ :sparkles:
+# Glassmark :sparkles:
 
 Markdown, rendered as you read and plain text as you edit.
 Press **⌘2** for Split and tick a box below.
@@ -13,7 +13,7 @@ Press **⌘2** for Split and tick a box below.
 ## Text
 
 **Bold**, *italic*, ***both***, ~~struck out~~ and `inline code`.
-[Links](https://github.com/StoneHub/mdown) open in your browser, and
+[Links](https://github.com/StoneHub/glassmark) open in your browser, and
 anchors scroll within the page: [jump to Tables](#tables).
 
 GitHub shortcodes become emoji: :rocket: :tada: :coffee: :heart:
@@ -66,16 +66,16 @@ const sum = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
 ```
 
 ```json
-{ "app": "M↓", "version": 0.1, "dependencies": [], "beta": true, "team": null }
+{ "app": "Glassmark", "version": 0.1, "dependencies": [], "beta": true, "team": null }
 ```
 
 ```bash
 # Shell
-Scripts/build.sh install && open -a "M↓" Samples/Tour.md
+Scripts/build.sh install && open -a "Glassmark" Samples/Tour.md
 ```
 
 ```yaml
-name: M↓        # YAML
+name: Glassmark        # YAML
 features:
   - preview
   - checkboxes: true
@@ -112,10 +112,10 @@ A fence with no language stays plain: x = 1 "two" // three
 
 Images next to the file load from its folder.
 
-![M↓ in Split mode](split-mode.jpg)
+![Glassmark in Split mode](split-mode.jpg)
 
 ## And
 
 - Press Space on a `.md` in Finder for this same preview in Quick Look.
-- **M↓ menu → Make M↓ the Default for Markdown & Text…** opens `.md` files here.
+- **Glassmark menu → Make Glassmark the Default for Markdown & Text…** opens `.md` files here.
 - Close the last window and the app quits. :wave:
