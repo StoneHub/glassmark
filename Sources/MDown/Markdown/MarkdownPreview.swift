@@ -33,9 +33,13 @@ struct MarkdownPreview: View {
             }
             .environment(\.openURL, OpenURLAction { url in
                 // In-document anchors like [Verify](#verify) scroll to the heading.
-                if url.scheme == nil, let fragment = url.fragment, !fragment.isEmpty {
+                if url.scheme == nil, url.path.isEmpty, let fragment = url.fragment, !fragment.isEmpty {
                     withAnimation { proxy.scrollTo(fragment, anchor: .top) }
                     return .handled
+                }
+                // Relative links like [Tour](Samples/Tour.md) resolve against the document's folder.
+                if url.scheme == nil, let resolved = URL(string: url.relativeString, relativeTo: baseURL) {
+                    return .systemAction(resolved.absoluteURL)
                 }
                 return .systemAction
             })
