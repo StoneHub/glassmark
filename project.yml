@@ -1,8 +1,8 @@
 # XcodeGen spec for the Quick Look extension only. The app itself is built by `swift build`
-# (Scripts/build.sh); `Scripts/build.sh quicklook` generates MDown.xcodeproj from this
-# file, builds the .appex with xcodebuild, and embeds it in build/M↓.app. The extension's
+# (Scripts/build.sh); `Scripts/build.sh quicklook` generates Glassmark.xcodeproj from this
+# file, builds the .appex with xcodebuild, and embeds it in build/Glassmark.app. The extension's
 # Info.plist and entitlements are generated into build/ from the properties below.
-name: MDown
+name: Glassmark
 options:
   deploymentTarget:
     macOS: "26.0"
@@ -15,24 +15,24 @@ settings:
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
 targets:
-  MDownQuickLook:
+  GlassmarkQuickLook:
     type: app-extension
     platform: macOS
     sources:
       - QuickLook
-      - Sources/MDown/Markdown
-      - Sources/MDown/Typography.swift
-      - Sources/MDown/TextFileDecoding.swift
+      - Sources/Glassmark/Markdown
+      - Sources/Glassmark/Typography.swift
+      - Sources/Glassmark/TextFileDecoding.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.stonehub.mdown.quicklook
-        PRODUCT_NAME: MDownQuickLook
+        PRODUCT_BUNDLE_IDENTIFIER: com.stonehub.glassmark.quicklook
+        PRODUCT_NAME: GlassmarkQuickLook
         APPLICATION_EXTENSION_API_ONLY: true
     info:
-      path: build/MDownQuickLook-Info.plist
+      path: build/GlassmarkQuickLook-Info.plist
       properties:
-        CFBundleName: MDownQuickLook
-        CFBundleDisplayName: "M↓ Markdown Preview"
+        CFBundleName: GlassmarkQuickLook
+        CFBundleDisplayName: "Glassmark Markdown Preview"
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
         LSMinimumSystemVersion: "26.0"
@@ -44,7 +44,7 @@ targets:
               - net.daringfireball.markdown
             QLSupportsSearchableItems: false
     entitlements:
-      path: build/MDownQuickLook.entitlements
+      path: build/GlassmarkQuickLook.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true

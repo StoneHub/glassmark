@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "MDown",
+    name: "Glassmark",
     platforms: [.macOS("26.0")],
     targets: [
         .executableTarget(
-            name: "MDown",
-            path: "Sources/MDown"
+            name: "Glassmark",
+            path: "Sources/Glassmark"
         )
     ]
 )
